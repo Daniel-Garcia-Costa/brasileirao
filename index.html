@@ -53,12 +53,17 @@
   .nav-links a{color:var(--papel-dim);text-decoration:none;font-size:14.5px;
     white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent;transition:.18s}
   .nav-links a:hover{color:var(--papel);border-bottom-color:var(--ouro)}
+  .nav-links a.nav-app{color:var(--petroleo-fundo);background:var(--ouro);padding:4px 12px;border-radius:3px;border-bottom:0;font-weight:600}
+  .nav-links a.nav-app:hover{background:#EBC443;color:var(--petroleo-fundo)}
 
   /* ---------------- abertura ---------------- */
   .hero{background:var(--petroleo);color:var(--papel);padding:72px 0 64px}
   .hero-grid{display:grid;grid-template-columns:1fr 290px;gap:54px;align-items:center}
   h1{font-size:clamp(38px,5.6vw,64px)}
   .hero p{max-width:47ch;color:var(--papel-dim);font-size:19px;margin:22px 0 0}
+  .cta{display:inline-block;margin-top:28px;background:var(--ouro);color:var(--petroleo-fundo);font-weight:600;
+    font-size:16px;text-decoration:none;padding:13px 24px;border-radius:3px;transition:background .16s}
+  .cta:hover{background:#EBC443}
   .tabela{border:1px solid var(--linha);border-radius:3px;background:rgba(0,0,0,.16)}
   .tabela div{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:7px 12px;
     font-size:14px;align-items:center;border-bottom:1px solid rgba(242,244,242,.07)}
@@ -150,6 +155,8 @@
     .hero-grid,.sobre-grid{grid-template-columns:1fr;gap:34px}
     .cab{grid-template-columns:1fr;gap:10px;align-items:start}
     .bloco{grid-template-columns:1fr;gap:10px}
+    .bloco>*{min-width:0}
+    .tab-dados{display:block;overflow-x:auto}
     .rot{padding-top:0}
     .claro,.escuro{padding:52px 0}
     .rodape{grid-template-columns:1fr;gap:28px;align-items:start}
@@ -170,6 +177,7 @@
       <a href="#construcao">Construção</a>
       <a href="#limites">Limites</a>
       <a href="#sobre">Sobre</a>
+      <a class="nav-app" href="app.html">Abrir o app</a>
     </div>
   </div>
 </nav>
@@ -180,6 +188,7 @@
       <h1>Três temporadas do Brasileirão, num modelo que se atualiza sozinho</h1>
       <p>Dashboard em Power BI cobrindo 2024, 2025 e 2026, com extração via API,
          modelagem dimensional própria e identidade visual gerada em código.</p>
+      <a class="cta" href="app.html">Abrir o app interativo</a>
     </div>
     <div>
       <div class="tabela">

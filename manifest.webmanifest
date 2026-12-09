@@ -1,0 +1,23 @@
+{
+  "name": "Brasileirão Série A — Daniel Garcia Costa",
+  "short_name": "Brasileirão",
+  "description": "Classificação, análise por clube, evolução na temporada e mando de campo. Três temporadas do Campeonato Brasileiro.",
+  "lang": "pt-BR",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0C3A42",
+  "theme_color": "#0C3A42",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Visão Geral", "url": "app.html#visao", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Análise por Time", "url": "app.html#time", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Evolução na Temporada", "url": "app.html#evolucao", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Gols & Eficiência", "url": "app.html#gols", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
