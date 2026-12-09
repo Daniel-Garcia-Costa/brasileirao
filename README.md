@@ -103,15 +103,6 @@ Três temporadas do Campeonato Brasileiro (2024, 2025 e 2026) em um modelo que s
 
 ---
 
-## 📊 Estatísticas do GitHub
-
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Daniel-Garcia-Costa&show_icons=true&hide_border=true&bg_color=0C3A42&title_color=E0B52A&text_color=F2F4F2&icon_color=E0B52A" alt="Estatísticas do GitHub">
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Daniel-Garcia-Costa&layout=compact&hide_border=true&bg_color=0C3A42&title_color=E0B52A&text_color=F2F4F2" alt="Linguagens mais usadas">
-</p>
-
----
-
 ## 📚 Educação
 
 ### 🎓 Pós-graduação em Análise de Dados
