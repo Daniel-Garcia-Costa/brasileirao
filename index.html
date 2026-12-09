@@ -6,7 +6,7 @@
 <title>Brasileirão Série A — dashboard analítico | Daniel Garcia Costa</title>
 <meta name="description" content="Três temporadas do Campeonato Brasileiro em Power BI: extração via API, modelagem dimensional, análise do mando de campo e identidade visual gerada em código.">
 <meta property="og:title" content="Brasileirão Série A — dashboard analítico">
-<meta property="og:description" content="1.040 partidas, 27 clubes, três temporadas. Power BI, DAX, Power Query M e Python.">
+<meta property="og:description" content="1.140 partidas, 27 clubes, três temporadas. Power BI, DAX, Power Query M e Python.">
 <meta property="og:image" content="telas/02-visao-geral.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +90,7 @@
   .achado{background:#fff;padding:26px 24px}
   .achado .n{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1;
     font-variant-numeric:tabular-nums;margin-bottom:9px}
+  .achado .n small{font-size:20px;font-weight:800;color:var(--tinta-dim)}
   .achado h3{font-size:16.5px;font-weight:600;letter-spacing:-.008em;margin-bottom:7px}
   .achado p{font-size:15px;color:var(--tinta-dim);margin:0}
   .c-verde{color:var(--verde)} .c-vermelho{color:var(--vermelho)}
@@ -182,21 +183,21 @@
     </div>
     <div>
       <div class="tabela">
-        <div class="z1"><b>1</b>Flamengo<em>67</em></div>
-        <div class="z1"><b>2</b>Palmeiras<em>66</em></div>
-        <div class="z2"><b>8</b>Santos<em>45</em></div>
-        <div class="z2"><b>11</b>Botafogo<em>39</em></div>
-        <div class="z3"><b>19</b>Remo<em>26</em></div>
-        <div class="z3"><b>20</b>Chapecoense<em>18</em></div>
+        <div class="z1"><b>1</b>Flamengo<em>82</em></div>
+        <div class="z1"><b>2</b>Palmeiras<em>75</em></div>
+        <div class="z1"><b>3</b>Cruzeiro<em>72</em></div>
+        <div class="z2"><b>7</b>Santos<em>56</em></div>
+        <div class="z3"><b>19</b>Remo<em>32</em></div>
+        <div class="z3"><b>20</b>Chapecoense<em>25</em></div>
       </div>
-      <p class="legenda">Recorte da classificação de 2026, com as zonas que o modelo calcula.</p>
+      <p class="legenda">Recorte da classificação final de 2026, com as zonas que o modelo calcula.</p>
     </div>
   </div>
 </header>
 
 <div class="faixa">
   <div class="wrap nums">
-    <div><span>1.040</span><small>partidas</small></div>
+    <div><span>1.140</span><small>partidas</small></div>
     <div><span>27</span><small>clubes</small></div>
     <div><span>60</span><small>medidas DAX</small></div>
     <div><span>5</span><small>páginas</small></div>
@@ -209,52 +210,52 @@
   <div class="wrap">
     <div class="intro">
       <div class="olho">O que o dado mostrou</div>
-      <h2>Cinco achados da temporada 2026</h2>
+      <h2>Seis achados da temporada 2026</h2>
       <p>Construir o modelo é meio caminho. A outra metade é olhar para ele e encontrar
-         o que não estava evidente antes.</p>
+         o que não estava evidente antes. Os números abaixo vêm das 380 partidas da
+         temporada fechada.</p>
     </div>
 
     <div class="achados">
       <div class="achado">
-        <div class="n c-verde">47%</div>
+        <div class="n c-verde">49%</div>
         <h3>Jogar em casa decide</h3>
-        <p>Mandantes vencem quase metade das partidas. Visitantes ganham 26% e os
-           empates ficam com o resto. O mando ainda é a variável mais forte do
-           campeonato.</p>
+        <p>Dos 380 jogos, 185 terminaram em vitória do mandante. Os visitantes venceram 95
+           (25%) e os 100 empates ficaram com o resto. O mando continua sendo a variável
+           mais forte do campeonato.</p>
       </div>
       <div class="achado">
-        <div class="n c-azul">56% <span style="font-size:20px;color:var(--tinta-dim)">x</span> 34%</div>
+        <div class="n c-azul">57% <small>x</small> 34%</div>
         <h3>A diferença em aproveitamento</h3>
-        <p>Como mandante, o conjunto dos clubes aproveita 56% dos pontos disputados.
-           Como visitante, 34%. A queda de 22 pontos percentuais atravessa toda a
-           tabela, do líder ao lanterna.</p>
+        <p>Como mandante, o conjunto dos clubes aproveita 57,5% dos pontos disputados. Como
+           visitante, 33,8%. Na soma, 63% de todos os pontos da temporada foram conquistados
+           dentro de casa.</p>
       </div>
       <div class="achado">
-        <div class="n c-vermelho">60% <span style="font-size:20px;color:var(--tinta-dim)">x</span> 12%</div>
+        <div class="n c-vermelho">35 <small>x</small> 9</div>
         <h3>O caso extremo</h3>
-        <p>O Grêmio aproveita 60% dos pontos em casa e apenas 12% fora — a maior
-           dependência de mando da temporada. Um time que, longe do seu estádio,
-           vira outro.</p>
+        <p>O Vitória fez 35 dos seus 44 pontos em casa e apenas 9 fora. É o clube mais
+           dependente do mando da temporada, com 26 pontos de diferença entre os dois lados.</p>
       </div>
       <div class="achado">
-        <div class="n c-ouro">1</div>
+        <div class="n c-ouro">46 <small>+</small> 36</div>
         <h3>Liderança nas duas pontas</h3>
-        <p>O Flamengo é simultaneamente o melhor mandante e o melhor visitante. É raro:
-           a maioria dos líderes constrói a campanha num dos dois lados, não nos dois.</p>
+        <p>O Flamengo é, ao mesmo tempo, o melhor mandante (46 pontos) e o melhor visitante
+           (36). É raro: a maioria dos líderes constrói a campanha num dos dois lados, não
+           nos dois. Fechou com 82 pontos, 7 à frente do Palmeiras.</p>
       </div>
       <div class="achado">
-        <div class="n">2,66</div>
-        <h3>Gols por partida</h3>
-        <p>São 823 gols em 309 jogos. A média se mantém estável entre as três
-           temporadas analisadas, o que sugere um equilíbrio estrutural da competição
-           e não oscilação de elenco.</p>
+        <div class="n">28 <small>=</small> 28</div>
+        <h3>O time sem mando de campo</h3>
+        <p>O Santos fez exatamente 28 pontos em casa e 28 fora. Vantagem de mando zero, a
+           menor da tabela, quando a média dos clubes é de 13,5 pontos a mais jogando em casa.</p>
       </div>
       <div class="achado">
-        <div class="n">+3</div>
+        <div class="n">5º <small>&rarr;</small> 17º</div>
         <h3>A virada que a tabela esconde</h3>
-        <p>Há clubes que chegaram à 22ª rodada com saldo positivo e terminaram negativos.
-           A classificação final mostra o destino; o saldo acumulado por rodada mostra
-           onde a campanha desandou.</p>
+        <p>O Botafogo chegou a ocupar o 5º lugar por volta da rodada 22 e terminou em 17º,
+           com 43 pontos, 20 a menos que na temporada anterior. A classificação final mostra
+           o destino; a trajetória rodada a rodada mostra onde a campanha desandou.</p>
       </div>
     </div>
   </div>
@@ -274,46 +275,51 @@
     <figure>
       <div class="cab">
         <div><div class="olho">Entrada</div><h3>Home</h3></div>
-        <p>Navegação limpa, sem dado nenhum. A primeira tela existe para orientar,
-           não para informar.</p>
+        <p>Capa com identidade própria e quatro botões de navegação. A primeira tela existe
+           para orientar, não para informar.</p>
       </div>
-      <img src="telas/01-home.png" alt="Tela inicial do dashboard com menu de navegação" loading="lazy">
+      <img src="telas/01-home.png" alt="Tela inicial do dashboard com os quatro botões de navegação" loading="lazy">
     </figure>
 
     <figure>
       <div class="cab">
         <div><div class="olho">Como está o campeonato e quem está ganhando</div><h3>Visão Geral</h3></div>
-        <p>O líder ganha bloco próprio, com escudo grande e os fatos que o distinguem.
-           A classificação completa à esquerda, os jogos da rodada e a artilharia à direita.</p>
+        <p>Oito indicadores no topo e a classificação completa com as zonas coloridas. O
+           líder ganha bloco próprio, com escudo, pontos, aproveitamento e os fatos que o
+           distinguem. À direita, os jogos da última rodada e a artilharia.</p>
       </div>
-      <img src="telas/02-visao-geral.png" alt="Visão geral com classificação, destaque do líder, última rodada e artilharia" loading="lazy">
+      <img src="telas/02-visao-geral.png" alt="Visão geral com classificação, destaque do líder Flamengo, última rodada e artilharia" loading="lazy">
     </figure>
 
     <figure>
       <div class="cab">
         <div><div class="olho">Como está a campanha de um clube</div><h3>Análise por Time</h3></div>
-        <p>Pontos acumulados contra o próprio desempenho do ano anterior, saldo de gols
-           como área, e a vizinhança do clube na tabela — dois acima e dois abaixo.</p>
+        <p>Seis indicadores com artilheiro, garçom e participações em gols. Pontos
+           acumulados contra o próprio desempenho do ano anterior, saldo de gols como área,
+           vitórias, empates e derrotas por mando, a vizinhança do clube na tabela e os
+           últimos cinco jogos.</p>
       </div>
-      <img src="telas/03-analise-por-time.png" alt="Análise individual do Botafogo com pontos acumulados, saldo e últimos jogos" loading="lazy">
+      <img src="telas/03-analise-por-time.png" alt="Análise individual do Botafogo com pontos acumulados, saldo, mando e últimos jogos" loading="lazy">
     </figure>
 
     <figure>
       <div class="cab">
         <div><div class="olho">Que caminho cada time percorreu</div><h3>Evolução na Temporada</h3></div>
-        <p>Trajetória de posição rodada a rodada com eixo invertido, e o mapa da temporada:
-           20 clubes por 38 rodadas, ordenados por classificação.</p>
+        <p>Trajetória de posição rodada a rodada com eixo invertido, filtrável por grupo de
+           clubes, e o mapa da temporada: cada clube em 38 rodadas, com vitória, empate e
+           derrota em cores, ordenados por classificação.</p>
       </div>
-      <img src="telas/04-evolucao.png" alt="Trajetória na tabela e mapa de calor de resultados por rodada" loading="lazy">
+      <img src="telas/04-evolucao.png" alt="Trajetória na tabela da zona de rebaixamento e mapa de resultados por rodada" loading="lazy">
     </figure>
 
     <figure>
       <div class="cab">
         <div><div class="olho">O quanto jogar em casa pesa, e para quem</div><h3>Gols &amp; Eficiência</h3></div>
-        <p>Duas dispersões comparando os 20 clubes em dois eixos ao mesmo tempo:
-           aproveitamento em casa contra fora, e ataque contra defesa.</p>
+        <p>Quatro indicadores de mando e duas dispersões que comparam os 20 clubes em dois
+           eixos ao mesmo tempo: aproveitamento em casa contra fora, e ataque contra defesa.
+           Abaixo, os melhores e piores mandantes e visitantes e a vantagem de mando por time.</p>
       </div>
-      <img src="telas/05-gols-eficiencia.png" alt="Dispersões de mando e eficiência com extremos de mandantes e visitantes" loading="lazy">
+      <img src="telas/05-gols-eficiencia.png" alt="Dispersões de mando e eficiência com ranking de mandantes, visitantes e vantagem de mando" loading="lazy">
     </figure>
   </div>
 </section>
@@ -342,9 +348,9 @@
         <p>A base vem da <strong>football-data.org</strong>, no plano gratuito. Partidas
            trazem placar, rodada, data e situação. O endpoint de clubes traz escudo,
            fundação e estádio. O de artilharia traz gols, assistências e pênaltis.</p>
-        <p>As fotos de estádio vêm da <strong>API do Wikimedia Commons</strong>, que devolve
-           a miniatura, o autor e a licença a partir do nome do arquivo — de forma que o
-           crédito ao fotógrafo entra no modelo junto com a imagem.</p>
+        <p>Os dados complementares dos clubes, como estádio, capacidade e títulos, vêm da
+           <strong>API do Wikimedia Commons</strong>, que também devolve a licença e o autor
+           de cada arquivo, de forma que o crédito entra no modelo junto com a informação.</p>
         <p>A extração usa <code>RelativePath</code> e <code>Query</code> separados no
            <code>Web.Contents</code>, único formato que o Power BI Service aceita para
            atualização agendada. Cada temporada roda em bloco protegido: o bloqueio de
@@ -367,8 +373,7 @@
            Isso obriga dois relacionamentos com a mesma dimensão e espalha
            <code>USERELATIONSHIP</code> por metade das medidas.</p>
         <p>Com o desdobramento, somar pontos vira um <code>SUM</code> com filtro natural, e
-           a análise de mando sai de graça. O preço é dobrar as linhas — duas mil em vez
-           de mil. Irrelevante.</p>
+           a análise de mando sai de graça. O preço é dobrar as linhas. Irrelevante.</p>
         <h3>A dimensão nasce do fato</h3>
         <p>A tabela de clubes é montada a partir dos nomes que realmente vieram da API, não
            de um CSV externo. Isso elimina o bug mais silencioso desse tipo de projeto:
@@ -407,7 +412,7 @@
       <div class="rot">Visual</div>
       <div class="corpo">
         <h3>Identidade gerada em código</h3>
-        <p>Capas, fundos de página, placas de cartão, treze ícones de indicador e a marca
+        <p>Capas, fundos de página, placas de cartão, ícones de indicador e a marca
            foram desenhados proceduralmente em Python com Pillow, na paleta petróleo,
            dourado e azul.</p>
         <p>As decisões foram específicas, não decorativas: o ícone de posição é medalha e
