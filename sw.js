@@ -2,7 +2,7 @@
    - Arquivos do próprio site: tenta a internet primeiro (assim as atualizações chegam logo) e usa a cópia guardada se estiver offline.
    - Escudos, fotos e fontes: usa a cópia guardada na hora e atualiza em segundo plano.
    Para forçar todo mundo a baixar tudo de novo, troque o número da versão abaixo. */
-const VERSAO = 'v2';
+const VERSAO = 'v3';
 const SHELL = 'shell-' + VERSAO;
 const MIDIA = 'midia-' + VERSAO;
 const ARQUIVOS = ['app.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];

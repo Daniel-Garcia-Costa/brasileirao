@@ -47,6 +47,7 @@
   .flt select{font:500 15px Archivo,sans-serif;color:var(--tinta);background:var(--papel);border:2px solid var(--ouro);border-radius:6px;padding:6px 10px;min-width:130px;max-width:240px}
   .inst{font:600 14px Archivo,sans-serif;color:var(--tinta);background:var(--ouro);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
   .inst:hover{background:#EBC443}
+  .inst .sh{display:none}
   .tabs{background:var(--petroleo)}
   .tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
   .tabs .wrap::-webkit-scrollbar{display:none}
@@ -215,6 +216,14 @@
     .gm.five .dtx{grid-column:1/-1}
   }
   @media (display-mode:standalone){ .inst{display:none!important} }
+  .sheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+  .sheet-box{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:22px 22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .sheet-box h2{font-size:20px;margin:0 0 12px}
+  .sheet-box ol{margin:0 0 18px;padding-left:22px}
+  .sheet-box li{margin-bottom:10px}
+  .sheet-box li svg{vertical-align:-5px;margin:0 2px;color:var(--petroleo)}
+  .sheet-box .mut{display:block;font-size:13px;color:var(--tinta-dim)}
+  .sheet-box .warn{background:#FBF1CC;border-left:4px solid var(--ouro);padding:10px 12px;border-radius:0 6px 6px 0;font-size:14.5px;margin:0 0 14px}
 
   /* ---------- celular: topo compacto e menu embaixo, como num app ---------- */
   @media (max-width:700px){
@@ -226,6 +235,10 @@
     .brand svg{width:28px;height:28px}
     .brand b{font-size:19px;white-space:nowrap}
     .inst{order:2;padding:7px 11px;font-size:13px}
+    .inst .lg{display:none}.inst .sh{display:inline}
+    body.can-install .xs-hide{display:none}
+    .sheet{align-items:flex-end;padding:0}
+    .sheet-box{max-width:none;border-radius:16px 16px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
     .flt.sea{order:3}
     .flt.sea span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     .flt select{padding:5px 8px;font-size:15px;min-width:0}
@@ -267,7 +280,7 @@
       <b>Brasileirão<span class="xs-hide"> Série A</span></b>
     </a>
     <div class="filters" id="filters"></div>
-    <button type="button" class="inst" id="inst" hidden>Instalar o app</button>
+    <button type="button" class="inst" id="inst" hidden><span class="lg">Instalar o app</span><span class="sh">Instalar</span></button>
   </div>
   <nav class="tabs" aria-label="Telas do app"><div class="wrap" id="tabs"></div></nav>
 </header>
@@ -281,6 +294,21 @@
   </div>
 </footer>
 <div id="tip" hidden></div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+  <div class="sheet-box">
+    <h2 id="sheet-t">Instalar no iPhone ou iPad</h2>
+    <p class="warn" id="sheet-app" hidden>Você abriu o link dentro de outro aplicativo (como LinkedIn, Instagram ou Facebook). Ele não permite instalar. Toque no ícone do navegador ou nos três pontinhos e escolha <b>Abrir no Safari</b>, depois siga os passos abaixo.</p>
+    <ol>
+      <li>Toque em <b>Compartilhar</b>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="ícone de compartilhar" role="img"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>
+        <span class="mut">(no iPhone fica na barra de baixo; no iPad, no topo)</span></li>
+      <li>Role o menu e toque em <b>Adicionar à Tela de Início</b>.</li>
+      <li>Toque em <b>Adicionar</b>. O ícone da taça aparece na tela do aparelho e o app abre em tela cheia.</li>
+    </ol>
+    <button type="button" class="inst" id="sheet-x">Entendi</button>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -419,7 +447,6 @@ function renderHead(){
 
 /* ================= telas ================= */
 function home(){
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
   const se=SE(st.season), L=se.order[0], l=se.tot[L], l2=se.order[1];
   const dif = l.P-se.tot[l2].P;
   const frase = se.complete
@@ -434,7 +461,6 @@ function home(){
     <p class="lede">Três temporadas, 1.140 partidas e 27 clubes. Escolha uma tela, a temporada e o clube que quer explorar.</p>
     <div class="hb">${b.map(x=>`<a href="${hashFor(x[0])}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join('')}</div>
     <p class="one">${frase}</p>
-    ${ios?'<p class="one">Para instalar no iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>':''}
   </div></section>`;
 }
 
@@ -786,9 +812,26 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 let dip=null; const inst=$('#inst');
-addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); dip=e; inst.hidden=false; });
-inst.addEventListener('click',async()=>{ if(!dip) return; dip.prompt(); try{ await dip.userChoice; }catch(_){} dip=null; inst.hidden=true; });
-addEventListener('appinstalled',()=>{ inst.hidden=true; });
+const UA=navigator.userAgent;
+const isIOS=/iphone|ipad|ipod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const inApp=/FBAN|FBAV|Instagram|LinkedInApp|Line\/|Twitter|MicroMessenger|GSA\//i.test(UA);
+const sheet=$('#sheet');
+function showInst(){ inst.hidden=false; document.body.classList.add('can-install'); }
+function hideInst(){ inst.hidden=true; document.body.classList.remove('can-install'); }
+// Android e computador: o navegador avisa que dá para instalar
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); dip=e; showInst(); });
+// iPhone e iPad: não existe aviso automático, então mostramos o botão e as instruções
+if(isIOS && !isStandalone) showInst();
+inst.addEventListener('click',async()=>{
+  if(dip){ dip.prompt(); try{ await dip.userChoice; }catch(_){} dip=null; hideInst(); return; }
+  if(isIOS){ $('#sheet-app').hidden=!inApp; sheet.hidden=false; $('#sheet-x').focus(); }
+});
+function closeSheet(){ sheet.hidden=true; inst.focus(); }
+$('#sheet-x').addEventListener('click',closeSheet);
+sheet.addEventListener('click',e=>{ if(e.target===sheet) closeSheet(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!sheet.hidden) closeSheet(); });
+addEventListener('appinstalled',hideInst);
 })();
 </script>
 </body>
